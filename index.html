@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدقّق التصميم | Design Preflight</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4ee;color:#172520;font:16px/1.6 system-ui,sans-serif}header,main,footer{max-width:1080px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d8dfd5}main{padding-block:48px}h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.1;margin:0;letter-spacing:-.04em}h2{font-size:1.25rem;margin:0 0 16px}p{margin-block:8px 16px}.intro{max-width:600px;margin-block:16px 34px;color:#43574e}.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:16px}.card{background:#fff;border:1px solid #d8dfd5;border-radius:22px;padding:24px;min-width:0}label{display:block;font-weight:650;margin-top:12px}select,input,button{font:inherit}select,input[type=number]{display:block;width:100%;padding:10px;border:1px solid #83938a;border-radius:10px;background:#fbfcfa;color:inherit}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.drop{display:grid;justify-items:center;gap:6px;background:#eaf4df;border:2px dashed #74936e;border-radius:16px;text-align:center;padding:26px 12px}.drop.active{background:#d2ebbd}.drop input{width:100%;max-width:230px}button{cursor:pointer;padding:8px 16px;border:1px solid #285441;border-radius:999px;background:#fff;color:#173928;font-weight:700}button:hover{background:#dff0d1}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #267641;outline-offset:3px}img{display:block;max-width:100%;max-height:240px;margin:16px auto;border-radius:8px}ul{padding-inline-start:24px;overflow-wrap:anywhere}li{margin-block:6px}strong{overflow-wrap:anywhere}.pass{color:#19552d}.fail{color:#8e2e1d}[hidden]{display:none!important}footer{color:#43574e}@media(max-width:690px){.grid{grid-template-columns:1fr}header,main,footer{padding-inline:16px}}
+</style>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><strong>Design Preflight</strong><button id="language" type="button" lang="en">English</button></header>
+<main>
+<h1 data-text="title">مدقّق التصميم</h1>
+<p class="intro" data-text="intro"></p>
+<div class="grid">
+<section class="card">
+<h2 data-text="settings"></h2>
+<label for="preset" data-text="preset"></label>
+<select id="preset">
+<option value="1080,1920" data-text="story"></option>
+<option value="1080,1350" data-text="portrait"></option>
+<option value="1080,1080" data-text="square"></option>
+<option value="custom" data-text="custom"></option>
+</select>
+<div id="custom" class="pair" hidden>
+<div><label for="width" data-text="width"></label><input id="width" type="number" min="1" value="1080"></div>
+<div><label for="height" data-text="height"></label><input id="height" type="number" min="1" value="1440"></div>
+</div>
+<label for="limit" data-text="limit"></label>
+<input id="limit" type="number" min="0.01" step="0.01" value="5">
+</section>
+<section class="card">
+<h2 data-text="check"></h2>
+<div class="drop" id="drop">
+<label for="file" data-text="choose"></label>
+<input id="file" type="file" accept=".jpg,.jpeg,.png,image/png,image/jpeg">
+<small data-text="drop"></small>
+</div>
+<img id="preview" alt="" hidden>
+<div id="result" role="status" aria-live="polite"></div>
+</section>
+</div>
+</main>
+<footer data-text="privacy"></footer>
+</body>
+</html>
